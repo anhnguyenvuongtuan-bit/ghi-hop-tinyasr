@@ -12,10 +12,10 @@ function menu(){if(!db)return;
 }
 function save(){if(!db)return
  try{let s=store();s.transaction.onabort=()=>statusMsg('Chưa lưu được. Hãy xuất tệp ngay.');s.put(d)}catch{statusMsg('Lỗi lưu. Hãy xuất tệp ngay.')}}
-function tab(i){$("editor").classList.toggle("minutesText",i===2);n=i;buttons.forEach((b,j)=>b.classList.toggle('on',i===j));$('editor').value=d.txt[n];$('editor').placeholder=['Ghi nhanh ý chính, quyết định hoặc việc cần làm…','Ghi âm hoặc nhập tệp để chép lời. Bạn cũng có thể dán văn bản tại đây.','Dán biên bản ChatGPT hoặc nhập nội dung tại đây…'][i]}
+function tab(i){$("editor").classList.toggle("minutesText",i===2);n=i;buttons.forEach((b,j)=>b.classList.toggle('on',i===j));$('editor').value=d.txt[n];$('editor').placeholder=['Ghi nhanh ý chính, quyết định hoặc việc cần làm…','Ghi âm hoặc nhập tệp để chép lời. Bạn cũng có thể dán văn bản tại đây.','Dán biên bản AI hoặc nhập nội dung tại đây…'][i]}
 buttons.forEach((b,i)=>b.onclick=()=>tab(i))
 function audioView(){if(url)URL.revokeObjectURL(url);$('player').hidden=!d.audio;if(d.audio)$('player').src=url=URL.createObjectURL(d.audio);else $('player').removeAttribute('src');$('trans').disabled=busy||!d.audio;$('sound').disabled=!d.audio}
-function openItem(v){$("preview").open=false;$("requestText").value="";$("manualOpen").hidden=true;hintAI("Dán và gửi trong ChatGPT, sau đó sao chép câu trả lời và quay lại đây.");d=v||{id:Date.now(),name:'',txt:['','','']};$('titleBox').value=d.name;tab(0);audioView();$('timer').textContent='00:00:00';statusMsg('Tiếng Việt · Xử lý trên thiết bị');menu()}
+function openItem(v){$("preview").open=false;$("requestText").value="";$("manualOpen").hidden=true;hintAI("Dán và gửi trong ứng dụng đã chọn, sau đó sao chép câu trả lời và quay lại đây.");d=v||{id:Date.now(),name:'',txt:['','','']};$('titleBox').value=d.name;tab(0);audioView();$('timer').textContent='00:00:00';statusMsg('Tiếng Việt · Xử lý trên thiết bị');menu()}
 req.onsuccess=()=>{db=req.result;restoreMeeting()}
 req.onerror=()=>{tab(0);statusMsg('Không lưu tự động được. Hãy xuất tệp.');for(let id of ['add','historyList','del'])document.getElementById(id).disabled=true}
 $('historyList').onchange=e=>{if(e.target.value){let r=store().get(+e.target.value);r.onsuccess=()=>openItem(r.result)}}
@@ -113,7 +113,12 @@ function selectPrompt(){
  $('requestText').select()
  $('requestText').setSelectionRange(0,$('requestText').value.length)
 }
-$('askAI').onclick=async()=>{
+$('askAI').onclick=()=>copyOpen('ChatGPT','https://chatgpt.com/')
+$('askClaude').onclick=()=>copyOpen('Claude','https://claude.ai/new')
+async function copyOpen(provider,link){
+ $('manualOpen').href=link
+ $('manualOpen').textContent='Mở '+provider+' ↗'
+ $('manualOpen').hidden=true
  if(!d.txt.slice(0,2).some(t=>t.trim()))return hintAI('Thêm ghi chú hoặc bản chép trước khi tạo biên bản.')
  if(busy)return hintAI('Hãy đợi ghi âm và chép lời hoàn tất.')
  reviewAI()
@@ -124,13 +129,13 @@ $('askAI').onclick=async()=>{
  try{selectPrompt();ok=document.execCommand('copy')}catch{}
  if(!ok){
  try{await navigator.clipboard.writeText(text);ok=true}
- catch{selectPrompt();return hintAI('Hãy sao chép phần đã chọn, rồi nhấn Mở ChatGPT bên dưới.')}
+ catch{selectPrompt();return hintAI('Hãy sao chép phần đã chọn, rồi nhấn Mở '+provider+' bên dưới.')}
  }
  $('preview').open=false
  $('requestText').blur()
- hintAI('Đã sao chép. Dán và gửi trong ChatGPT, rồi quay lại nhấn Dán biên bản. Nếu chưa mở được, dùng liên kết bên dưới.')
+ hintAI('Đã sao chép. Dán và gửi trong '+provider+', rồi quay lại nhấn Dán biên bản. Nếu chưa mở được, dùng liên kết bên dưới.')
  $('manualOpen').hidden=false
- window.open('https://chatgpt.com/','_blank','noopener,noreferrer')
+ window.open(link,'_blank','noopener,noreferrer')
 }
 function localStorageSafe(id){try{if(id)localStorage.setItem('pendingMinutes',String(id));else localStorage.removeItem('pendingMinutes')}catch{}}
 function restoreMeeting(){
@@ -138,10 +143,10 @@ function restoreMeeting(){
  try{id=Number(localStorage.getItem('pendingMinutes'))}catch{}
  if(!id)return openItem()
  let r=store().get(id)
- r.onsuccess=()=>{openItem(r.result);if(r.result){tab(2);hintAI('Dán câu trả lời của ChatGPT vào biên bản cuộc họp này.')}else localStorageSafe()}
+ r.onsuccess=()=>{openItem(r.result);if(r.result){tab(2);hintAI('Dán câu trả lời của AI vào biên bản cuộc họp này.')}else localStorageSafe()}
 }
 function acceptAI(t){
- if(!t.trim()||t.trim()===meetingPrompt(d).trim()||t.startsWith('Soạn biên bản cuộc họp bằng tiếng Việt'))return hintAI('Hãy sao chép câu trả lời của ChatGPT trước khi dán.')
+ if(!t.trim()||t.trim()===meetingPrompt(d).trim()||t.startsWith('Soạn biên bản cuộc họp bằng tiếng Việt'))return hintAI('Hãy sao chép câu trả lời của AI trước khi dán.')
  if(d.txt[2].trim()&&!confirm('Thay nội dung biên bản đang có bằng kết quả mới?'))return
  d.txt[2]=t.trim();save();tab(2);localStorageSafe()
  hintAI('Đã dán biên bản. Kiểm tra quyết định, người phụ trách và hạn trước khi chia sẻ.')
@@ -153,6 +158,6 @@ $('pasteAI').onclick=async()=>{
  catch{if(item!==d)return;$('editor').focus();$('editor').setSelectionRange(d.txt[2].length,d.txt[2].length);hintAI('Nhấn giữ trong ô Biên bản bên dưới rồi chọn Dán.')}
 }
 $('exportAI').onclick=()=>{
- if(!d.txt[2].trim())return hintAI('Chưa có biên bản. Dán kết quả từ ChatGPT hoặc nhập nội dung trước.')
+ if(!d.txt[2].trim())return hintAI('Chưa có biên bản. Dán kết quả từ AI hoặc nhập nội dung trước.')
  download(new Blob(['\ufeff',d.name||'Biên bản cuộc họp','\n\n',d.txt[2]],{type:'text/plain;charset=utf-8'}),'txt')
 }

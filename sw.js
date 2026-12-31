@@ -1,8 +1,8 @@
-const v='ghi-hop-2'
+const v='ghi-hop-3'
 const assets=['./','index.html','main.js','worker.js','app.webmanifest','icon.png','tinyasr.wasm','silero_vad.onnx0.bin','vi.tzf0.bin','vi.tzf1.bin','vi.tzf2.bin']
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(v)
- const old=await caches.open('ghi-hop-1')
+ const old=await caches.open('ghi-hop-2')
  await Promise.all(assets.map(async path=>{
  const cached=/\.bin$|\.wasm$/.test(path)&&await old.match(path)
  const response=cached||await fetch(path,{cache:'reload'})

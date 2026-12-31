@@ -10,7 +10,7 @@
 #minutes{background:#e3f5f2;border-radius:16px;padding:14px;margin:14px 0}
 #minutes p{color:#284959;margin:6px 0 10px}
 #minutes button,#minutes a{font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:0 12px;min-height:45px;color:#145857;font-weight:650}
-#minutes #askAI{background:#125952;color:white;width:100%;margin-bottom:4px}
+#minutes #askClaude,#minutes #askAI{background:#125952;color:white;width:100%;margin-bottom:4px}
 #minutes [hidden]{display:none}
 #minutes summary{cursor:pointer;font-size:14px;color:#145857;padding:7px 0}
 #minutes textarea{min-height:140px}
@@ -18,18 +18,19 @@
 #editor.minutesText{min-height:370px}
 </style>
 <div id="minutes">
-<b>Biên bản với ChatGPT</b>
+<style>#minutes #askClaude{background:#943f26}</style><b>Biên bản với AI</b>
 <p>Gồm ý chính, quyết định và từng việc kèm người phụ trách, hạn hoàn thành.</p>
 <button id="askAI">Sao chép và mở ChatGPT ↗</button>
-<p id="msg" role="status">Dán và gửi trong ChatGPT, sau đó sao chép câu trả lời và quay lại đây.</p>
+<button id="askClaude">Sao chép và mở Claude ↗</button>
+<p id="msg" role="status">Dán và gửi trong ứng dụng đã chọn, sau đó sao chép câu trả lời và quay lại đây.</p>
 <a id="manualOpen" hidden href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a><section><button id="pasteAI">Dán biên bản</button><button id="exportAI">Xuất biên bản</button></section>
 <details id="preview"><summary>Xem nội dung trước khi gửi</summary>
 <p>Chỉ sao chép tên cuộc họp, ghi chú, bản chép và hướng dẫn. Hãy ẩn thông tin nhạy cảm trước khi gửi. Âm thanh ở lại trên máy.</p>
-<textarea id="requestText" readonly aria-label="Yêu cầu cho ChatGPT"></textarea>
-<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a></details>
+<textarea id="requestText" readonly aria-label="Yêu cầu cho AI"></textarea>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Mở Claude ↗</a></details>
 </div>
 <nav><button class="on">Ghi chú</button><button>Bản chép</button><button>Biên bản</button></nav>
 <textarea id="editor" aria-label="Nội dung"></textarea>
 <section><button id="trans">Chép lời</button><button id="sum">Trích ý nhanh</button><button id="out">Xuất chữ</button><button id="sound">Lưu âm thanh</button></section>
-<footer><details><summary>Lưu trữ &amp; cách sử dụng</summary><p>Xin phép người tham gia trước khi ghi. Giữ ứng dụng mở và màn hình sáng. Khi dừng, TinyASR sẽ chép tiếng Việt. Trích ý nhanh chọn câu tại máy và ghi vào ô Biên bản. Khi dùng ChatGPT, bạn tự dán và gửi nội dung cho dịch vụ này. Hãy kiểm tra lại nội dung.</p><p>Bản ghi được lưu trong trình duyệt này. Xuất các tệp quan trọng trước khi xoá dữ liệu web hoặc gỡ ứng dụng. Với tệp dài, hãy chia nhỏ nếu máy thiếu bộ nhớ.</p><a href="https://github.com/dkaraush/tinyasr">TinyASR</a> · <a href="LICENSE.txt">Apache 2.0</a> · <button id="del" style="color:#b51c42">Xoá bản này</button></details></footer>
+<footer><details><summary>Lưu trữ &amp; cách sử dụng</summary><p>Xin phép người tham gia trước khi ghi. Giữ ứng dụng mở và màn hình sáng. Khi dừng, TinyASR sẽ chép tiếng Việt. Trích ý nhanh chọn câu tại máy và ghi vào ô Biên bản. Khi dùng ChatGPT hoặc Claude, bạn tự dán và gửi nội dung cho dịch vụ này. Hãy kiểm tra lại nội dung.</p><p>Bản ghi được lưu trong trình duyệt này. Xuất các tệp quan trọng trước khi xoá dữ liệu web hoặc gỡ ứng dụng. Với tệp dài, hãy chia nhỏ nếu máy thiếu bộ nhớ.</p><a href="https://github.com/dkaraush/tinyasr">TinyASR</a> · <a href="LICENSE.txt">Apache 2.0</a> · <button id="del" style="color:#b51c42">Xoá bản này</button></details></footer>
 <script src="main.js"></script></html>
